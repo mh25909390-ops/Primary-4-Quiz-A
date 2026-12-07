@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 4 English Quiz | Mr. Mohamed Hussein</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f0fdf4 50%, #fff7ed 100%);
+    }
+    .arabic-font {
+      font-family: 'Cairo', sans-serif;
+    }
+    .option-card input:focus-visible + label { outline: 3px solid #f59e0b; outline-offset: 2px; }
+    .option-card label:hover { border-color: #818cf8; }
+    .option-card input:checked + label {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      border-color: #4f46e5;
+      box-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.35);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="min-h-screen py-8 px-4 text-slate-800">
+
+  <div class="max-w-4xl mx-auto space-y-6">
+
+    <!-- Teacher Header Card -->
+    <header class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 p-6 md:p-8 text-white shadow-xl">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+          <div class="relative">
+            <img 
+              id="teacherPhoto"
+              src="mr-mohamed.png" 
+              onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Mohamed+Hussein&background=ffffff&color=4f46e5&size=200&bold=true';"
+              alt="Mr. Mohamed Hussein"
+              class="w-24 h-24 rounded-full object-cover border-4 border-white/80 shadow-lg bg-white"
+            />
+            <span class="absolute bottom-1 right-1 w-4 h-4 bg-emerald-400 border-2 border-white rounded-full"></span>
+          </div>
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold tracking-wider uppercase mb-2">
+              Grade 4 — First Term Interactive Test
+            </span>
+            <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">
+              Mr. Mohamed Hussein
+            </h1>
+            <p class="text-indigo-100 text-sm md:text-base mt-1 font-medium">
+              Primary 4 — English Quiz & Instant Mistake Review
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center sm:items-end gap-2 bg-white/15 backdrop-blur-md px-5 py-3 rounded-2xl border border-white/25">
+          <span class="text-xs text-indigo-100 uppercase tracking-wider">Contact & WhatsApp</span>
+          <a href="tel:01225909390" class="text-lg md:text-xl font-bold tracking-wide flex items-center gap-2 hover:text-amber-200 transition">
+            <span>📞</span>
+            <span>01225909390</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Student Optional Name & Total Score Bar -->
+    <div class="bg-white rounded-2xl p-4 shadow-md border border-indigo-100 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3 flex-1 min-w-[220px]">
+        <span class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-lg">🎓</span>
+        <div class="flex-1">
+          <label for="studentNameInput" class="block text-xs text-slate-400 font-semibold uppercase">Student Name (Optional)</label>
+          <input 
+            type="text" 
+            id="studentNameInput" 
+            placeholder="Enter student name..." 
+            class="w-full mt-0.5 px-3 py-1.5 rounded-xl border border-slate-200 focus:border-indigo-500 focus:outline-none text-sm font-semibold text-slate-800"
+          />
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 text-sm font-bold">
+          Total Score: 16 Points
+        </span>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="bg-white rounded-2xl p-4 shadow-md border border-indigo-100">
+      <div class="flex justify-between text-xs font-semibold text-slate-500 mb-2">
+        <span>Progress</span><span id="progressText">0 / 16 answered</span>
+      </div>
+      <div class="h-3 rounded-full bg-slate-100 overflow-hidden">
+        <div id="progressBar" class="h-full w-0 rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 transition-all duration-300"></div>
+      </div>
+    </div>
+
+    <!-- Quiz Form -->
+    <form id="quizForm" class="space-y-8">
+
+      <!-- QUESTION 1: Choose the correct word -->
+      <section class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border-t-4 border-purple-500">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="w-9 h-9 rounded-xl bg-purple-600 text-white font-extrabold flex items-center justify-center shadow">1</span>
+          <h2 class="text-lg md:text-xl font-bold text-slate-800">
+            Choose the correct word:
+          </h2>
+        </div>
+
+        <div class="space-y-6">
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">1. (These – Those – This) is my house.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="option-card"><input type="radio" id="q1_1_a" name="q1_1" value="These" class="sr-only" required><label for="q1_1_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">These</label></div>
+              <div class="option-card"><input type="radio" id="q1_1_b" name="q1_1" value="Those" class="sr-only"><label for="q1_1_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">Those</label></div>
+              <div class="option-card"><input type="radio" id="q1_1_c" name="q1_1" value="This" class="sr-only"><label for="q1_1_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">This</label></div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">2. (These – This – That) are green trees.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="option-card"><input type="radio" id="q1_2_a" name="q1_2" value="These" class="sr-only" required><label for="q1_2_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">These</label></div>
+              <div class="option-card"><input type="radio" id="q1_2_b" name="q1_2" value="This" class="sr-only"><label for="q1_2_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">This</label></div>
+              <div class="option-card"><input type="radio" id="q1_2_c" name="q1_2" value="That" class="sr-only"><label for="q1_2_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">That</label></div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">3. This is Ahmed's pen. It's (my – his – her).</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="option-card"><input type="radio" id="q1_3_a" name="q1_3" value="my" class="sr-only" required><label for="q1_3_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">my</label></div>
+              <div class="option-card"><input type="radio" id="q1_3_b" name="q1_3" value="his" class="sr-only"><label for="q1_3_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">his</label></div>
+              <div class="option-card"><input type="radio" id="q1_3_c" name="q1_3" value="her" class="sr-only"><label for="q1_3_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">her</label></div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">4. Is this book (her – my – hers)?</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="option-card"><input type="radio" id="q1_4_a" name="q1_4" value="her" class="sr-only" required><label for="q1_4_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">her</label></div>
+              <div class="option-card"><input type="radio" id="q1_4_b" name="q1_4" value="my" class="sr-only"><label for="q1_4_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">my</label></div>
+              <div class="option-card"><input type="radio" id="q1_4_c" name="q1_4" value="hers" class="sr-only"><label for="q1_4_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">hers</label></div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">5. This is our class. It's (we – ours – our).</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="option-card"><input type="radio" id="q1_5_a" name="q1_5" value="we" class="sr-only" required><label for="q1_5_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">we</label></div>
+              <div class="option-card"><input type="radio" id="q1_5_b" name="q1_5" value="ours" class="sr-only"><label for="q1_5_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">ours</label></div>
+              <div class="option-card"><input type="radio" id="q1_5_c" name="q1_5" value="our" class="sr-only"><label for="q1_5_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">our</label></div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">6. These are my glasses. They are (I – my – mine).</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="option-card"><input type="radio" id="q1_6_a" name="q1_6" value="I" class="sr-only" required><label for="q1_6_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">I</label></div>
+              <div class="option-card"><input type="radio" id="q1_6_b" name="q1_6" value="my" class="sr-only"><label for="q1_6_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">my</label></div>
+              <div class="option-card"><input type="radio" id="q1_6_c" name="q1_6" value="mine" class="sr-only"><label for="q1_6_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">mine</label></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUESTION 2: Read and complete the text -->
+      <section class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border-t-4 border-emerald-500">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-9 h-9 rounded-xl bg-emerald-500 text-white font-extrabold flex items-center justify-center shadow">2</span>
+          <h2 class="text-lg md:text-xl font-bold text-slate-800">
+            Read and complete the text with the words from the box:
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 md:gap-3 bg-emerald-50 border-2 border-dashed border-emerald-300 rounded-2xl p-4 mb-6">
+          <span class="px-4 py-1.5 rounded-xl bg-white text-emerald-700 font-bold shadow-sm border border-emerald-200">sports club</span>
+          <span class="px-4 py-1.5 rounded-xl bg-white text-emerald-700 font-bold shadow-sm border border-emerald-200">live</span>
+          <span class="px-4 py-1.5 rounded-xl bg-white text-emerald-700 font-bold shadow-sm border border-emerald-200">city</span>
+          <span class="px-4 py-1.5 rounded-xl bg-white text-emerald-700 font-bold shadow-sm border border-emerald-200">work</span>
+        </div>
+
+        <div class="space-y-4 text-base md:text-lg leading-relaxed bg-slate-50 p-5 rounded-2xl">
+          <p class="flex flex-wrap items-center gap-2">
+            <strong class="text-indigo-600">Nabil:</strong> Good morning, Mourad. Where do you 
+            <select id="q2_1" name="q2_1" required class="px-3 py-1 rounded-xl border-2 border-emerald-300 bg-white font-bold text-emerald-700 focus:outline-none focus:border-emerald-600">
+              <option value="">(1) Choose...</option>
+              <option value="sports club">sports club</option>
+              <option value="live">live</option>
+              <option value="city">city</option>
+              <option value="work">work</option>
+            </select>
+            ?
+          </p>
+          <p class="flex flex-wrap items-center gap-2">
+            <strong class="text-pink-600">Mourad:</strong> Good morning, Nabil. I live in a 
+            <select id="q2_2" name="q2_2" required class="px-3 py-1 rounded-xl border-2 border-emerald-300 bg-white font-bold text-emerald-700 focus:outline-none focus:border-emerald-600">
+              <option value="">(2) Choose...</option>
+              <option value="sports club">sports club</option>
+              <option value="live">live</option>
+              <option value="city">city</option>
+              <option value="work">work</option>
+            </select>
+            .
+          </p>
+          <p><strong class="text-indigo-600">Nabil:</strong> Who do you live with?</p>
+          <p><strong class="text-pink-600">Mourad:</strong> I live with my family.</p>
+          <p><strong class="text-indigo-600">Nabil:</strong> What are the things you can do at the city?</p>
+          <p class="flex flex-wrap items-center gap-2">
+            <strong class="text-pink-600">Mourad:</strong> I can go to the 
+            <select id="q2_3" name="q2_3" required class="px-3 py-1 rounded-xl border-2 border-emerald-300 bg-white font-bold text-emerald-700 focus:outline-none focus:border-emerald-600">
+              <option value="">(3) Choose...</option>
+              <option value="sports club">sports club</option>
+              <option value="live">live</option>
+              <option value="city">city</option>
+              <option value="work">work</option>
+            </select>
+            .
+          </p>
+        </div>
+      </section>
+
+      <!-- QUESTION 3: Order the words to make correct sentences -->
+      <section class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border-t-4 border-amber-500">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="w-9 h-9 rounded-xl bg-amber-500 text-white font-extrabold flex items-center justify-center shadow">3</span>
+          <h2 class="text-lg md:text-xl font-bold text-slate-800">
+            Order the words to make correct sentences.
+          </h2>
+        </div>
+
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200">
+            <p class="font-bold text-slate-800 mb-2">1. is a mixture – A community – people – of.</p>
+            <input type="text" id="q3_1" name="q3_1" required placeholder="Type the complete sentence..." class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-amber-500 focus:outline-none bg-white" />
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200">
+            <p class="font-bold text-slate-800 mb-2">2. people – very – Scribes – important – were.</p>
+            <input type="text" id="q3_2" name="q3_2" required placeholder="Type the complete sentence..." class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-amber-500 focus:outline-none bg-white" />
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200">
+            <p class="font-bold text-slate-800 mb-2">3. a scribe – at school – learned to – Children – become.</p>
+            <input type="text" id="q3_3" name="q3_3" required placeholder="Type the complete sentence..." class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-amber-500 focus:outline-none bg-white" />
+          </div>
+        </div>
+      </section>
+
+      <!-- QUESTION 4: Circle the correct word: Poetry (Rain) -->
+      <section class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border-t-4 border-sky-500">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="w-9 h-9 rounded-xl bg-sky-500 text-white font-extrabold flex items-center justify-center shadow">4</span>
+          <h2 class="text-lg md:text-xl font-bold text-slate-800">
+            Circle the correct word: Poetry (Rain)
+          </h2>
+        </div>
+
+        <div class="space-y-6">
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">1. ................... is words that describe a picture we can imagine.</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="option-card"><input type="radio" id="q4_1_a" name="q4_1" value="a" class="sr-only" required><label for="q4_1_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">a- rhyme</label></div>
+              <div class="option-card"><input type="radio" id="q4_1_b" name="q4_1" value="b" class="sr-only"><label for="q4_1_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">b- repeat</label></div>
+              <div class="option-card"><input type="radio" id="q4_1_c" name="q4_1" value="c" class="sr-only"><label for="q4_1_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">c- imagery</label></div>
+              <div class="option-card"><input type="radio" id="q4_1_d" name="q4_1" value="d" class="sr-only"><label for="q4_1_d" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">d- poem</label></div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">2. ................... is two or more words that sound the same.</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="option-card"><input type="radio" id="q4_2_a" name="q4_2" value="a" class="sr-only" required><label for="q4_2_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">a- Rhyme</label></div>
+              <div class="option-card"><input type="radio" id="q4_2_b" name="q4_2" value="b" class="sr-only"><label for="q4_2_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">b- Repetition</label></div>
+              <div class="option-card"><input type="radio" id="q4_2_c" name="q4_2" value="c" class="sr-only"><label for="q4_2_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">c- Imagery</label></div>
+              <div class="option-card"><input type="radio" id="q4_2_d" name="q4_2" value="d" class="sr-only"><label for="q4_2_d" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">d- Poem</label></div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">3. The word "around" rhymes with ................... .</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="option-card"><input type="radio" id="q4_3_a" name="q4_3" value="a" class="sr-only" required><label for="q4_3_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">a- wood</label></div>
+              <div class="option-card"><input type="radio" id="q4_3_b" name="q4_3" value="b" class="sr-only"><label for="q4_3_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">b- again</label></div>
+              <div class="option-card"><input type="radio" id="q4_3_c" name="q4_3" value="c" class="sr-only"><label for="q4_3_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">c- found</label></div>
+              <div class="option-card"><input type="radio" id="q4_3_d" name="q4_3" value="d" class="sr-only"><label for="q4_3_d" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">d- sea</label></div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">4. ................... is when we say a word more than once.</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="option-card"><input type="radio" id="q4_4_a" name="q4_4" value="a" class="sr-only" required><label for="q4_4_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">a- rhyme</label></div>
+              <div class="option-card"><input type="radio" id="q4_4_b" name="q4_4" value="b" class="sr-only"><label for="q4_4_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">b- repetition</label></div>
+              <div class="option-card"><input type="radio" id="q4_4_c" name="q4_4" value="c" class="sr-only"><label for="q4_4_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">c- imagery</label></div>
+              <div class="option-card"><input type="radio" id="q4_4_d" name="q4_4" value="d" class="sr-only"><label for="q4_4_d" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">d- poem</label></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Submit Button -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+        <button type="submit" id="submitBtn" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white font-extrabold text-lg shadow-xl hover:opacity-95 transition transform hover:-translate-y-0.5 cursor-pointer">
+          Submit & Review Mistakes 🚀
+        </button>
+        <p class="text-sm text-slate-500 arabic-font">سيظهر لك تصحيح الأخطاء والإجابات النموذجية مباشرة هنا</p>
+      </div>
+    </form>
+
+    <!-- Independent Result & Mistake Review Section -->
+    <div id="resultBox" class="hidden rounded-3xl bg-white p-6 md:p-8 shadow-2xl border-4 border-emerald-400 space-y-6">
+      <div class="text-center space-y-2 border-b border-slate-100 pb-6">
+        <div id="resultEmoji" class="text-5xl">🏆</div>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800">Quiz Result & Mistake Review</h2>
+        <p id="studentSummaryName" class="text-slate-600 font-semibold"></p>
+        <p id="scoreText" class="text-3xl font-black text-indigo-600"></p>
+        <p id="resultMsg" class="text-slate-700 font-semibold"></p>
+        <p id="resultStats" class="text-sm text-slate-500 font-semibold"></p>
+      </div>
+
+      <div>
+        <h3 class="text-lg md:text-xl font-extrabold text-slate-800 mb-4 arabic-font">مراجعة الإجابات وتصحيح الأخطاء:</h3>
+        <div id="reviewList" class="space-y-3"></div>
+      </div>
+
+      <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
+        <button 
+          type="button" 
+          id="retryBtn" 
+          class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold shadow-lg hover:opacity-95 transition cursor-pointer"
+        >
+          Try Quiz Again 🔄
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function normalizeText(str) {
+      return String(str || '').toLowerCase()
+        .replace(/[?.!,;:"'’‘`]/g, '').replace(/\s+/g, ' ').trim();
+    }
+    function getCheckedRadioValue(name) {
+      const c = document.querySelector('input[name="' + name + '"]:checked');
+      return c ? c.value : '';
+    }
+
+    const poetryLabels = {
+      q4_1: { a: 'a- rhyme', b: 'b- repeat', c: 'c- imagery', d: 'd- poem' },
+      q4_2: { a: 'a- Rhyme', b: 'b- Repetition', c: 'c- Imagery', d: 'd- Poem' },
+      q4_3: { a: 'a- wood', b: 'b- again', c: 'c- found', d: 'd- sea' },
+      q4_4: { a: 'a- rhyme', b: 'b- repetition', c: 'c- imagery', d: 'd- poem' }
+    };
+
+    const quizForm = document.getElementById('quizForm');
+    const resultBox = document.getElementById('resultBox');
+    const reviewList = document.getElementById('reviewList');
+    const scoreText = document.getElementById('scoreText');
+    const studentSummaryName = document.getElementById('studentSummaryName');
+    const retryBtn = document.getElementById('retryBtn');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+
+    // ---- live progress ----
+    const radioNames = ['q1_1','q1_2','q1_3','q1_4','q1_5','q1_6','q4_1','q4_2','q4_3','q4_4'];
+    const fieldIds = ['q2_1','q2_2','q2_3','q3_1','q3_2','q3_3'];
+    function updateProgress() {
+      let n = radioNames.filter(function(x){ return getCheckedRadioValue(x); }).length;
+      n += fieldIds.filter(function(x){ return document.getElementById(x).value.trim(); }).length;
+      progressBar.style.width = (n / 16 * 100) + '%';
+      progressText.textContent = n + ' / 16 answered';
+    }
+    quizForm.addEventListener('input', updateProgress);
+    quizForm.addEventListener('change', updateProgress);
+
+    quizForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const studentName = document.getElementById('studentNameInput').value.trim();
+      let score = 0;
+      const total = 16;
+      const reviewItems = [];
+
+      function addCheck(label, userDisplay, isCorrect, correctDisplay) {
+        if (isCorrect) score += 1;
+        reviewItems.push({ label: label, userDisplay: userDisplay || '—',
+          isCorrect: Boolean(isCorrect), correctDisplay: correctDisplay });
+      }
+      function radio(name, label, answer) {
+        const v = getCheckedRadioValue(name);
+        addCheck(label, v, v === answer, answer);
+      }
+
+      radio('q1_1', 'Q1.1 (....... is my house)', 'This');
+      radio('q1_2', 'Q1.2 (....... are green trees)', 'These');
+      radio('q1_3', "Q1.3 (Ahmed's pen -> It's .......)", 'his');
+      radio('q1_4', 'Q1.4 (Is this book .......?)', 'hers');
+      radio('q1_5', "Q1.5 (This is our class. It's .......)", 'ours');
+      radio('q1_6', 'Q1.6 (These are my glasses. They are .......)', 'mine');
+
+      const sel = function(id, label, answer) {
+        const v = document.getElementById(id).value;
+        addCheck(label, v, v === answer, answer);
+      };
+      sel('q2_1', 'Q2.1 (Where do you .......?)', 'live');
+      sel('q2_2', 'Q2.2 (I live in a .......)', 'city');
+      sel('q2_3', 'Q2.3 (I can go to the .......)', 'sports club');
+
+      const order = function(id, label, shown, accepted) {
+        const raw = document.getElementById(id).value.trim();
+        addCheck(label, raw, accepted.map(normalizeText).indexOf(normalizeText(raw)) !== -1, shown);
+      };
+      order('q3_1', 'Q3.1 (Order sentence 1)', 'A community is a mixture of people.',
+        ['A community is a mixture of people', 'A mixture of people is a community']);
+      order('q3_2', 'Q3.2 (Order sentence 2)', 'Scribes were very important people.',
+        ['Scribes were very important people']);
+      order('q3_3', 'Q3.3 (Order sentence 3)', 'Children learned to become a scribe at school.',
+        ['Children learned to become a scribe at school', 'At school children learned to become a scribe', 'At school, children learned to become a scribe']);
+
+      radio4('q4_1', 'Q4.1 (Poetry - imagine a picture)', 'c');
+      radio4('q4_2', 'Q4.2 (Poetry - sound the same)', 'a');
+      radio4('q4_3', 'Q4.3 (Poetry - "around" rhymes with)', 'c');
+      radio4('q4_4', 'Q4.4 (Poetry - say a word more than once)', 'b');
+      function radio4(name, label, ans) {
+        const v = getCheckedRadioValue(name);
+        addCheck(label, poetryLabels[name][v], v === ans, poetryLabels[name][ans]);
+      }
+
+      const pct = Math.round(score / total * 100);
+      let emoji = '💪', msg = 'Keep practicing — review your mistakes below and try again!';
+      if (pct >= 90) { emoji = '🏆'; msg = 'Excellent work! Outstanding!'; }
+      else if (pct >= 75) { emoji = '🌟'; msg = 'Very good! Just a few mistakes to review.'; }
+      else if (pct >= 50) { emoji = '👍'; msg = 'Good effort! Check the mistakes and try again.'; }
+      document.getElementById('resultEmoji').textContent = emoji;
+      document.getElementById('resultMsg').textContent = msg;
+
+      reviewList.innerHTML = '';
+      const wrong = reviewItems.filter(function(x){ return !x.isCorrect; }).length;
+      document.getElementById('resultStats').textContent = '✓ ' + score + ' correct   ✗ ' + wrong + ' mistakes';
+
+      reviewItems.forEach(function(item) {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl border-2 ' + (item.isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/80 border-rose-200');
+        const top = document.createElement('div');
+        top.className = 'flex items-center justify-between gap-2 mb-1';
+        const t = document.createElement('span'); t.className = 'font-bold text-slate-800'; t.textContent = item.label;
+        const badge = document.createElement('span');
+        badge.className = 'px-3 py-0.5 rounded-full text-xs font-extrabold text-white ' + (item.isCorrect ? 'bg-emerald-600' : 'bg-rose-600');
+        badge.textContent = item.isCorrect ? 'Correct ✓' : 'Mistake ✗';
+        top.appendChild(t); top.appendChild(badge); card.appendChild(top);
+        function line(label, text, cls) {
+          const p = document.createElement('p'); p.className = cls;
+          const s = document.createElement('strong'); s.textContent = label + ' ';
+          p.appendChild(s); p.appendChild(document.createTextNode(text)); card.appendChild(p);
+        }
+        line('Your answer:', item.userDisplay, 'text-sm text-slate-700');
+        if (!item.isCorrect) line('Correct answer:', item.correctDisplay, 'text-sm text-emerald-700 font-semibold mt-1');
+        reviewList.appendChild(card);
+      });
+
+      studentSummaryName.textContent = studentName ? 'Student: ' + studentName : '';
+      scoreText.textContent = score + ' / ' + total + ' (' + pct + '%)';
+      quizForm.classList.add('hidden');
+      resultBox.classList.remove('hidden');
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    retryBtn.addEventListener('click', function() {
+      quizForm.reset();
+      updateProgress();
+      resultBox.classList.add('hidden');
+      quizForm.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
